@@ -2,6 +2,7 @@
 title: 'Who Scares Wildlife More: Your Boots or Your Car?'
 date: 2026-10-28
 permalink: /posts/2026/10/who-scares-wildlife/
+excerpt: '*A 3-minute read for people who hike.*'
 tags:
   - Wildlife
   - Ecology
