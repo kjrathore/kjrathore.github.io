@@ -4,7 +4,9 @@ collection: projects
 type: "Independent Software Engineering Project"
 permalink: /projects/w2j
 date: 2026-08-01
-excerpt: "A Julia reimplementation of CE-QUAL-W2, USACE's Fortran hydrodynamic and water-quality reservoir model — rebuilt for multi-core parallelism and gradient-based calibration, validated line-by-line against real reservoir data and the original ~45,000-line source."
+order: 3
+tagline: "Independent project · Software engineering"
+excerpt: "A ~45,000-line Fortran reservoir model rebuilt in Julia for parallel, differentiable simulation, with 498/498 tests passing."
 ---
 
 <style>

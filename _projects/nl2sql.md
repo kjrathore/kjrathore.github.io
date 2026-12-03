@@ -5,7 +5,9 @@ type: "Industry Project"
 permalink: /projects/nl2sql
 # venue: "Seagate Technology LLC"
 date: 2023-08-01
-excerpt: "Multi-stage LLM pipeline achieving 91% accuracy that converts plain-English questions into optimized SQL queries, cutting query fulfillment from days to under 3 seconds. Built during AI/ML internship at Seagate Technology."
+order: 1
+tagline: "Industry · Seagate Technology"
+excerpt: "Plain-English questions to SQL with a multi-stage LLM pipeline: 91% accuracy, answers in under 3 seconds instead of days."
 ---
 
 <style>

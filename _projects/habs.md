@@ -5,8 +5,9 @@ type: "Graduate Research"
 permalink: /projects/hybrid_hab
 date: 2024-01-01
 location: "Corvallis, OR, USA"
-excerpt: "Digital twin models that predict dangerous harmful algal blooms before they happen, combining watershed simulation, hydrodynamic modeling, and machine learning. Funded by U.S. Army Corps of Engineers."
-
+order: 4
+tagline: "Graduate research · USACE-funded"
+excerpt: "Digital twins that predict harmful algal blooms in reservoirs by coupling process-based models with machine learning."
 ---
 
 <style>

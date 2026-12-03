@@ -7,6 +7,22 @@ author_profile: true
 
 {% include base_path %}
 
-{% for post in site.projects reversed %}
-  {% include archive-single.html %}
+<style>
+.pj-list{display:grid;gap:1em;margin-top:1em}
+.pj-card{display:block;border:1px solid #e3e6e8;border-radius:8px;padding:1em 1.2em;text-decoration:none!important;color:inherit!important;transition:box-shadow .2s,transform .2s}
+.pj-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.1);transform:translateY(-2px)}
+.pj-tag{font-size:.7em;letter-spacing:.08em;text-transform:uppercase;color:#1f5f85;font-weight:700}
+.pj-card h3{margin:.25em 0 .35em;font-size:1.05em;line-height:1.3}
+.pj-card p{margin:0;font-size:.85em;color:#555;line-height:1.45}
+</style>
+
+{% assign projects = site.projects | sort: "order" %}
+<div class="pj-list">
+{% for post in projects %}
+  <a class="pj-card" href="{{ base_path }}{{ post.url }}">
+    <div class="pj-tag">{{ post.tagline }}</div>
+    <h3>{{ post.title }}</h3>
+    <p>{{ post.excerpt | strip_html }}</p>
+  </a>
 {% endfor %}
+</div>

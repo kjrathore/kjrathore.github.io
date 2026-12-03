@@ -1,129 +1,80 @@
 ---
-title: "C-Star: Predicting unresolved variables in dynamical systems"
+title: "C-Star: Predicting Unresolved Variables in Dynamical Systems"
 collection: projects
 type: "Graduate Research"
 permalink: /projects/c_star
-venue: "Oregon State University"
 date: 2024-10-03
 location: "Corvallis, OR, USA"
-excerpt: "Universal Dynamic Equations (UDEs) that uncover hidden drivers of ecosystem collapse from observable data alone—delivering superior early-warning capability for regime shifts with less data than conventional methods."
+order: 5
+tagline: "Graduate research · NSF-funded"
+excerpt: "Hybrid models that detect the hidden driver of an ecosystem collapse from population data alone, before the tipping point."
 ---
 
-<img src='/images/CStar_CoverImage.png'>
+<style>
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:.8em;margin:1em 0 1.6em}
+.kp div{border:1px solid #e3e6e8;border-radius:8px;padding:.7em .6em;text-align:center}
+.kp b{display:block;font-size:1.05em;color:#1f5f85;line-height:1.2}
+.kp span{font-size:.75em;color:#666}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:.4em;margin:1em 0 1.2em;font-size:.8em}
+.flow span{flex:1 1 140px;border:1px solid #cfd8de;border-radius:6px;padding:.5em .7em;background:#f7fafc;color:#555;line-height:1.35}
+.flow span b{display:block;color:#222}
+.flow i{align-self:center;font-style:normal;color:#1f5f85;font-weight:700}
+.links a{display:inline-block;margin:.3em .5em .3em 0;padding:.45em 1em;border:1px solid #1f5f85;border-radius:6px;color:#1f5f85!important;text-decoration:none!important;font-size:.9em}
+.links a:hover{background:#1f5f85;color:#fff!important}
+details{margin:.8em 0} summary{cursor:pointer;color:#1f5f85;font-weight:600}
+@media (max-width:600px){.kp{grid-template-columns:repeat(2,1fr)}}
+</style>
 
-What if we could predict ecosystem collapse before it happens—even when the driving forces remain hidden from view? This research introduces a breakthrough method to identify and forecast regime shifts driven by unobserved factors like illegal poaching or unreported fishing.
+**Graduate research · Oregon State University · NSF-funded**
 
-The Hidden Threat to Ecosystems
+A scientific machine learning method that uncovers the hidden driver of an ecosystem collapse, such as illegal or unreported harvest, from routine population data alone, and warns before the tipping point.
+
+<img src="/images/CStar_CoverImage_web.jpg" alt="C-Star cover image" style="width:100%;border-radius:6px">
+
+<div class="kp">
+<div><b>Hidden driver</b><span>estimated from observable data only</span></div>
+<div><b>Early warning</b><span>before the regime shift happens</span></div>
+<div><b>Less data</b><span>than conventional forecasting methods</span></div>
+<div><b>Interpretable</b><span>shows why, not just what</span></div>
+</div>
+
+<div class="links"><a href="https://ecoevorxiv.org/repository/view/11165/">Read the paper</a><a href="https://github.com/kjrathore/C_Star">View code on GitHub</a></div>
+
+The Problem
 ======
 
-Across the planet, ecosystems are collapsing without warning. Fisheries suddenly crash. Wildlife populations plummet. Forests tip into degraded states. The common thread? **We often can't see what's driving these catastrophes until it's too late.**
+Fisheries crash and wildlife populations collapse suddenly, often driven by forces nobody records, like poaching or unreported fishing. Standard forecasting needs every important variable observed, but the most important one is often hidden.
 
-Illegal harvest, unreported poaching, and other hidden extraction activities operate in the shadows—deliberately concealed from monitoring systems. By the time the damage becomes visible in population data, critical thresholds have already been crossed. Traditional forecasting methods fail because they require observing all the important variables. But what if the most important variable is the one you *can't* see?
-
-A New Way Forward
+What I Built
 ======
 
-This research presents Universal Dynamic Equations (UDEs)—a scientific machine learning framework that can **identify hidden drivers of ecosystem collapse from observable data alone**. By combining what we know about ecological processes with the pattern-recognition power of neural networks, UDEs can:
+<div class="flow">
+<span><b>Observed data</b>population counts over time</span><i>→</i>
+<span><b>Universal Dynamic Equation</b>known ecology + neural network for the unknown</span><i>→</i>
+<span><b>Hidden driver</b>estimated harvest rate over time</span><i>→</i>
+<span><b>Early warning</b>timing of the coming regime shift</span>
+</div>
 
-- Detect increasing harvest pressure even when it's completely unreported
-- Predict when a system is approaching a dangerous tipping point
-- Provide early warnings with less data than conventional methods
-- Maintain scientific interpretability while leveraging AI capabilities
+* **Hybrid model:** the neural network sits *inside* a mechanistic ecological model, so it learns only what the known science can't explain and stays interpretable.
+* **Tested on a hidden-harvest scenario:** population density is observed, but the slowly rising harvest rate driving collapse is not.
 
-**The breakthrough**: UDEs don't just forecast what will happen—they reveal *why* it's happening by uncovering the hidden parameters pushing systems toward collapse.
-
-Why This Matters Now
+Results
 ======
 
-### Conservation in Crisis
+Compared with alternative forecasting methods, the UDE approach:
 
-Wildlife managers face an impossible challenge: protecting species when poaching activity is deliberately hidden. Our method offers a path forward—estimating illegal harvest rates from routine population surveys. This means:
+* identified changes in the hidden parameter more accurately across all system regimes;
+* gave reliable early warning of the impending regime shift;
+* forecast better in the short term with less data;
+* stayed robust during rapid transitions between stable states.
 
-- **Earlier intervention**: Detect threats before populations crash
-- **Better resource allocation**: Direct enforcement where it's actually needed
-- **Evidence-based policy**: Quantify the true scale of illegal activity
+**Beyond ecology:** the same problem, sudden transitions driven by unobserved forces, appears in climate tipping points, disease outbreaks and infrastructure degradation.
 
-### Fisheries on the Brink
-
-Unreported fishing undermines sustainable management worldwide. When catch data is incomplete or fraudulent, quotas become meaningless. UDEs can estimate the real harvest pressure from stock assessments alone, helping prevent the next catastrophic collapse.
-
-### Beyond Ecology
-
-The same challenge—critical decisions with hidden driving forces—appears everywhere:
-
-- **Climate tipping points**: Unobserved feedback loops in Earth systems
-- **Disease outbreaks**: Hidden transmission chains in epidemics  
-- **Economic crises**: Latent variables driving market instability
-- **Infrastructure failure**: Unseen degradation processes
-
-Any system where invisible forces drive sudden transitions needs tools that can peer into the darkness.
-
-What Makes This Different
+Tech Stack
 ======
 
-Traditional approaches force an impossible choice:
-
-**Mechanistic models** capture ecological understanding but require knowing all the parameters—including the hidden ones you're trying to find.
-
-**Data-driven AI** can detect patterns but operates as a black box, offering predictions without understanding or trust.
-
-**UDEs bridge this divide**. They embed neural networks *within* mechanistic frameworks, preserving interpretability while gaining the flexibility to learn unknown dynamics. The result: predictions you can understand, trust, and act upon.
-
-Key Findings
-======
-
-Testing on a social-ecological system with hidden harvest pressure, UDEs demonstrated:
-
-- **Superior accuracy** in identifying unobserved parameter changes across all system regimes
-- **Reliable early warnings** of impending regime shifts before critical transitions
-- **Competitive forecasting** with significantly less data than purely statistical methods
-- **Robust performance** even during rapid transitions between stable states
-
-Crucially, the method doesn't just predict—it reveals the underlying mechanism, showing exactly how hidden extraction is pushing the system toward collapse.
-
-The Bigger Picture
-======
-
-As human pressures intensify globally, ecosystem regime shifts are becoming more common. We're entering an era where the difference between proactive management and reactive crisis response could determine the fate of entire ecosystems—and the communities that depend on them.
-
-Tools that reveal hidden mechanisms aren't just academically interesting; they're essential for effective stewardship in a changing world. When illegal activities threaten ecosystems, or when critical processes remain unobserved, UDEs offer a path to actionable insight.
-
-This isn't just about better predictions. It's about **seeing the invisible forces** that shape our world—and acting before it's too late.
-
-Read the Full Paper
-======
-
-**Preprint**: Rathore, K.J., Buckner, J.H., Meunier, Z.D., Arroyo Esquivel, J., and Watson, J.R. (2025). "Predicting Unobserved Driver of Regime Shifts in Social-Ecological Systems with Universal Dynamic Equations."
-
-📄 [Read the paper](#) | 💻 [View code on GitHub](https://github.com/kjrathore/C_Star)
-
-What You'll Find in the Paper
-======
-
-- Complete mathematical framework for state-space UDEs
-- Detailed validation across three dynamic regimes
-- Comprehensive comparison with alternative forecasting methods
-- Discussion of applications from wildlife conservation to Earth system science
-- Practical guidance for implementation
-
-The Takeaway
-======
-
-The next generation of ecological forecasting must grapple with incomplete information. This research demonstrates that we can predict critical transitions even when key drivers remain hidden—turning a fundamental limitation into a solvable problem.
-
-For researchers, managers, and policymakers working at the intersection of complex systems and conservation, this approach opens new possibilities for anticipating and preventing ecosystem collapse.
-
-Contact & Collaboration
-======
-
-Interested in applying these methods to your research or management challenges?
-
-**Kunal J. Rathore** | rathorek@oregonstate.edu  
-**James R. Watson** | james.watson@oregonstate.edu
-
-College of Earth, Ocean, and Atmospheric Sciences  
-Oregon State University, Corvallis, OR
+Julia · Universal Differential Equations / scientific machine learning · state-space modeling
 
 ---
 
-*This research was supported by National Science Foundation awards #2233982 and #2233983.*
+*Rathore, K. J., Buckner, J. H., Meunier, Z. D., Arroyo Esquivel, J., & Watson, J. R. (2025). Predicting Unobserved Driver of Regime Shifts in Social-Ecological Systems with Universal Dynamic Equations. Supported by NSF awards #2233982 and #2233983.*

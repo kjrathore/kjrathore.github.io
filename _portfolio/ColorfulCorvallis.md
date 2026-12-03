@@ -11,25 +11,25 @@ Allow me to share a few glimpses…
 
 
 Dear Daffodils
-<img src='/images/flowers/IMG_4838.JPG'>
+<img src='/images/flowers/web/IMG_4838.jpg'>
 
 Poppy Anemone
-<img src='/images/flowers/IMG_4845.JPG'>
+<img src='/images/flowers/web/IMG_4845.jpg'>
 
 Tulipa Bakeri
-<img src='/images/flowers/IMG_4859.JPG'>
+<img src='/images/flowers/web/IMG_4859.jpg'>
 
 Straw flower
-<img src='/images/flowers/IMG_4868.JPG'>
+<img src='/images/flowers/web/IMG_4868.jpg'>
 
 Chamomile : pretty much seen in every ground.
-<img src='/images/flowers/IMG_4869.JPG'>
+<img src='/images/flowers/web/IMG_4869.jpg'>
 
 Evergreen Candytuft
-<img src='/images/flowers/IMG_4870.JPG'>
+<img src='/images/flowers/web/IMG_4870.jpg'>
 
 Daffodil 
-<img src='/images/flowers/IMG_4873.JPG'>
+<img src='/images/flowers/web/IMG_4873.jpg'>
 
 Magnolia : Blooms in March-April
-<img src='/images/flowers/IMG_4880.JPG'>
+<img src='/images/flowers/web/IMG_4880.jpg'>
