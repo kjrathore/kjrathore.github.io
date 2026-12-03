@@ -3,148 +3,73 @@ title: "Hybrid HAB: Digital Twins for Predicting Harmful Algal Blooms"
 collection: projects
 type: "Graduate Research"
 permalink: /projects/hybrid_hab
-venue: "Oregon State University"
 date: 2024-01-01
 location: "Corvallis, OR, USA"
 excerpt: "Digital twin models that predict dangerous harmful algal blooms before they happen, combining watershed simulation, hydrodynamic modeling, and machine learning. Funded by U.S. Army Corps of Engineers."
 
 ---
 
-<img src='/images/Lake-Erie-harmful-algal-blooms.jpg'>
+<style>
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:.8em;margin:1em 0 1.6em}
+.kp div{border:1px solid #e3e6e8;border-radius:8px;padding:.7em .6em;text-align:center}
+.kp b{display:block;font-size:1.05em;color:#1f5f85;line-height:1.2}
+.kp span{font-size:.75em;color:#666}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:.4em;margin:1em 0 1.2em;font-size:.8em}
+.flow span{flex:1 1 140px;border:1px solid #cfd8de;border-radius:6px;padding:.5em .7em;background:#f7fafc;color:#555;line-height:1.35}
+.flow span b{display:block;color:#222}
+.flow i{align-self:center;font-style:normal;color:#1f5f85;font-weight:700}
+.links a{display:inline-block;margin:.3em .5em .3em 0;padding:.45em 1em;border:1px solid #1f5f85;border-radius:6px;color:#1f5f85!important;text-decoration:none!important;font-size:.9em}
+.links a:hover{background:#1f5f85;color:#fff!important}
+details{margin:.8em 0} summary{cursor:pointer;color:#1f5f85;font-weight:600}
+@media (max-width:600px){.kp{grid-template-columns:repeat(2,1fr)}}
+</style>
 
-What if we could see a lake's future before harmful algal blooms devastate ecosystems, shut down water treatment plants, and threaten public health? This project creates digital twins of lakes—virtual replicas that predict dangerous blooms before they happen.
+**Graduate research · Oregon State University · Funded by the U.S. Army Corps of Engineers**
 
-The Hidden Threat in Our Waters
+Digital twins of reservoirs that predict harmful algal blooms before they happen, by coupling process-based watershed and hydrodynamic models with machine learning.
+
+<img src='/images/Lake-Erie-harmful-algal-blooms.jpg' alt="Harmful algal bloom in Lake Erie" style="width:100%;max-height:300px;object-fit:cover;border-radius:6px">
+
+<div class="kp">
+<div><b>USACE</b><span>funded research</span></div>
+<div><b>3 models</b><span>watershed + hydrodynamic + ML</span></div>
+<div><b>Early warning</b><span>days to weeks ahead</span></div>
+<div><b>What-if</b><span>scenario testing for managers</span></div>
+</div>
+
+The Problem
 ======
 
-Harmful algal blooms (HABs) are silent ecosystem disasters unfolding in lakes across the globe. These toxic events:
+Harmful algal blooms poison drinking water, kill fish and close lakes. In 2014 a bloom in Lake Erie left half a million people in Toledo, Ohio without safe water. Blooms are usually detected only after they start, when it's too late to prevent the damage.
 
-- **Poison drinking water** for millions of people
-- **Kill fish and wildlife** through oxygen depletion and toxin production
-- **Close beaches and recreation areas** for weeks or months
-- **Cost billions annually** in water treatment, tourism losses, and environmental cleanup
-- **Strike with little warning**, leaving communities scrambling to respond
-
-In 2014, a HAB in Lake Erie left half a million people in Toledo, Ohio without safe drinking water. In 2021, Florida declared a state of emergency as toxic blooms ravaged its coasts. These aren't isolated incidents—they're becoming more frequent and severe as our climate changes.
-
-The fundamental problem? **We can't predict when and where the next bloom will occur.** By the time we detect a bloom, it's already too late to prevent the damage.
-
-A New Approach: Digital Twins for Every Lake
+What I Built
 ======
 
-This project represents a paradigm shift in how we understand and predict harmful algal blooms. Rather than treating lakes as black boxes or relying on simple statistical models, we're creating something unprecedented: **digital twin models that replicate each lake's unique behavior.**
+<div class="flow">
+<span><b>Watershed model</b>how nutrients flow from land into the reservoir</span><i>→</i>
+<span><b>Hydrodynamic model</b>water movement, temperature and mixing</span><i>→</i>
+<span><b>Machine learning</b>patterns the process models miss</span><i>→</i>
+<span><b>Bloom forecast</b>early warnings and scenarios</span>
+</div>
 
-A digital twin is a virtual replica of a real-world system that mirrors its behavior in real-time. For lakes, this means:
+* **A digital twin per reservoir:** each model is tailored to one water body's characteristics rather than averaged across many.
+* **Process + data:** mechanistic models keep predictions physically grounded; machine learning captures the interactions they miss.
+* **Scenario testing:** managers can ask "what if we cut nutrient inputs by 30%?" or "how do flow changes affect bloom risk?" before acting.
 
-- **Simulating watershed dynamics**: How nutrients flow from land into water
-- **Modeling hydrodynamics**: Understanding water movement, temperature, and mixing patterns  
-- **Capturing biological processes**: Tracking conditions that trigger bloom formation
-- **Integrating machine learning**: Discovering complex patterns that traditional models miss
-
-The result is a personalized predictive model for each lake—one that understands its specific characteristics, vulnerabilities, and behaviors.
-
-Why This Changes Everything
+Why It Matters
 ======
 
-### Early Warning Systems That Actually Work
+* **Safer drinking water:** treatment plants can adjust before toxins reach intake pipes.
+* **Lower costs:** prevention is far cheaper than emergency response.
+* **Climate resilience:** blooms are becoming more frequent as water warms, and the models show which interventions work.
 
-Current bloom monitoring is reactive—we detect blooms after they start. Digital twins enable **proactive prediction**, giving water managers days or weeks of advance warning to:
-
-- Adjust water treatment protocols before toxins reach intake pipes
-- Alert communities to close beaches before exposure occurs
-- Deploy prevention measures while blooms are still preventable
-- Save millions in emergency response costs
-
-### Understanding Complex Systems
-
-Lakes are extraordinarily complex. Blooms don't result from a single factor but from intricate interactions between:
-
-- Nutrient loading from agriculture, urban runoff, and wastewater
-- Weather patterns affecting temperature and mixing
-- Water flow and residence time
-- Light availability and seasonal changes
-- Biological competition and ecosystem dynamics
-
-Traditional models struggle with this complexity. **Digital twins embrace it**, capturing the full web of interactions that determine when and where blooms occur.
-
-### Flexibility for Every Lake
-
-No two lakes are alike. What triggers a bloom in one lake might not matter in another. Generic models fail because they ignore these differences.
-
-Our hybrid approach creates **custom digital twins** tailored to each lake's unique characteristics. This flexibility means predictions are grounded in real-world conditions specific to that system—not averaged across dozens of different water bodies.
-
-### Testing "What If" Scenarios
-
-Beyond prediction, digital twins enable something transformative: **scenario exploration**. Water managers can ask:
-
-- What if we reduce nutrient inputs by 30%?
-- How would changing water flow patterns affect bloom risk?
-- What climate change conditions will push this lake past a tipping point?
-- Which management interventions will be most effective?
-
-The digital twin provides answers—allowing managers to test strategies virtually before implementing them in the real world.
-
-The Real-World Impact
+Publication
 ======
 
-This isn't just academic research—it's a tool for protecting communities and ecosystems:
+**[Integrating Process-Based Watershed and Hydrodynamic Models with Machine Learning for Harmful Algal Bloom Prediction in Reservoirs](/publication/2026-12-hab-reservoirs)**
 
-**Public Health Protection**: Early warnings mean safer drinking water for millions of people who depend on lakes and reservoirs for their water supply.
-
-**Economic Savings**: Preventing blooms is far cheaper than responding to them. Digital twins help optimize management investments for maximum impact.
-
-**Ecosystem Preservation**: Protecting lakes means preserving biodiversity, fisheries, and the countless species that depend on healthy aquatic ecosystems.
-
-**Climate Resilience**: As warming temperatures make blooms more frequent and severe, digital twins help us adapt to changing conditions and prevent worst-case scenarios.
-
-**Better Management**: Understanding what drives blooms in specific lakes enables targeted interventions rather than one-size-fits-all approaches.
-
-The Path Forward
-======
-
-Harmful algal blooms are a growing crisis. Climate change is making them more frequent, more severe, and more unpredictable. Traditional approaches aren't keeping pace.
-
-Digital twin technology offers a path forward—one that combines mechanistic understanding with machine learning's pattern recognition power. By creating virtual replicas of real lakes, we gain unprecedented predictive capability and insight into these complex systems.
-
-This project represents more than improved forecasts. It's about **giving communities the tools they need** to protect their water, their health, and their environment before disaster strikes.
-
-Project Details
-======
-
-**Institution**: Oregon State University, College of Earth, Ocean, and Atmospheric Sciences
-
-**Principal Investigator**: Dr. James Watson
-
-**Funding**: U.S. Army Corps of Engineers (USACE)
-
-**Researcher**: Kunal J. Rathore
-
-**Approach**: Hybrid modeling combining watershed simulation, hydrodynamic water quality modeling, and machine learning
-
-**Status**: Active research project (publication forthcoming)
-
-The Vision
-======
-
-Imagine a future where:
-- Every lake has its own digital twin monitoring bloom risk in real-time
-- Water managers receive accurate warnings weeks before blooms form
-- Communities never face water crises from unexpected toxic algae
-- Management decisions are guided by virtual experiments showing what actually works
-
-This vision is within reach. Digital twin technology is making it possible to transform how we protect our most precious resource—fresh water.
-
-Contact
-======
-
-For more information about this project or collaboration opportunities:
-
-**Kunal J. Rathore** | rathorek@oregonstate.edu  
-**Dr. James R. Watson** | james.watson@oregonstate.edu
-
-College of Earth, Ocean, and Atmospheric Sciences  
-Oregon State University, Corvallis, OR
+Related: [W2J](/projects/w2j), a Julia rebuild of the CE-QUAL-W2 reservoir model.
 
 ---
 
-*Protecting water resources through predictive science and digital innovation.*
+*PI: Dr. James Watson, College of Earth, Ocean, and Atmospheric Sciences, Oregon State University.*
