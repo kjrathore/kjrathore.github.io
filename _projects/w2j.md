@@ -7,110 +7,68 @@ date: 2026-08-01
 excerpt: "A Julia reimplementation of CE-QUAL-W2, USACE's Fortran hydrodynamic and water-quality reservoir model — rebuilt for multi-core parallelism and gradient-based calibration, validated line-by-line against real reservoir data and the original ~45,000-line source."
 ---
 
-What does it take to modernize a scientific model that predates the engineers who maintain it? CE-QUAL-W2 is a ~45,000-line Fortran codebase USACE has used since the 1980s to simulate how reservoirs stratify, mix, and carry heat and pollutants — the kind of model a water district calls on before deciding whether it's safe to draw drinking water downstream of a dam. This project rebuilds it from scratch in Julia, module by module, each one validated against the original source and real reservoir data before it's trusted.
+<style>
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:.8em;margin:1em 0 1.6em}
+.kp div{border:1px solid #e3e6e8;border-radius:8px;padding:.7em .6em;text-align:center}
+.kp b{display:block;font-size:1.4em;color:#1f5f85;line-height:1.2}
+.kp span{font-size:.75em;color:#666}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:.4em;margin:1em 0 1.2em;font-size:.8em}
+.flow span{flex:1 1 140px;border:1px solid #cfd8de;border-radius:6px;padding:.5em .7em;background:#f7fafc;color:#555;line-height:1.35}
+.flow span b{display:block;color:#222}
+.flow i{align-self:center;font-style:normal;color:#1f5f85;font-weight:700}
+.links a{display:inline-block;margin:.3em .5em .3em 0;padding:.45em 1em;border:1px solid #1f5f85;border-radius:6px;color:#1f5f85!important;text-decoration:none!important;font-size:.9em}
+.links a:hover{background:#1f5f85;color:#fff!important}
+details{margin:.8em 0} summary{cursor:pointer;color:#1f5f85;font-weight:600}
+@media (max-width:600px){.kp{grid-template-columns:repeat(2,1fr)}}
+</style>
+
+**Independent software engineering project · ongoing**
+
+A from-scratch Julia rebuild of CE-QUAL-W2, the ~45,000-line Fortran reservoir model USACE has used since the 1980s, redesigned for multi-core parallelism and gradient-based calibration.
+
+<div class="kp">
+<div><b>~45,000</b><span>lines of Fortran read and traced</span></div>
+<div><b>498/498</b><span>tests passing at 1 and 4 threads</span></div>
+<div><b>2.7 s</b><span>per simulated year (26,208 steps)</span></div>
+<div><b>1e-16</b><span>heat conservation error, down from 24% loss</span></div>
+</div>
 
 The Problem
 ======
 
-Fortran scientific codebases like this one are everywhere in government and research infrastructure, and they share the same three limitations:
+Fortran models like this run water and infrastructure decisions across government and research, and share three limits:
 
-- **No real parallelism.** The physics is embarrassingly parallel — thousands of independent per-segment tridiagonal solves — but the original code runs single-threaded, `OMP` pragmas commented out.
-- **No differentiability.** Calibrating a model like this against observed data means tuning dozens of rate coefficients by hand. A differentiable version could use gradient-based optimization instead.
-- **Decades of accumulated coupling.** Water-quality kinetics for ~70 constituent processes are entangled with grid indexing throughout — you can't reuse the ecology math without dragging the `(K,I)` loop structure with it.
+* **No parallelism:** thousands of independent solves run single-threaded.
+* **No differentiability:** dozens of rate coefficients are calibrated by hand.
+* **Tangled code:** the water-quality math for ~70 processes is entangled with grid indexing.
 
-Rewriting isn't a matter of running a Fortran-to-Julia transpiler and hoping for the best. It's re-deriving *why* each subroutine does what it does, then deciding what to port faithfully, what to defer, and what to redesign — and being honest, in the code itself, about which is which.
-
-Engineering Approach
+What I Built
 ======
 
-### Read the source, don't guess
+* **Source-traced port:** every module maps to a specific Fortran file and line range. Tracing the source revealed a hidden cross-module sequencing dependency that documentation alone would have missed.
+* **Flagged simplifications:** terms that depend on modules not yet built are zeroed and documented in code, never silently approximated.
+* **Tests that can fail:** a full simulated year with zero flow must stay stable to < 1e-9, and total heat must be conserved to machine precision.
 
-Every module here traces back to a specific Fortran file and line range, confirmed by reading the source directly — not reconstructed from documentation or memory. This discipline caught real mistakes early: an initial assumption that the transport module updates concentrations directly turned out to be wrong. Reading `transport.f90` showed it only computes explicit advective flux terms; the actual implicit solve lives in a different file entirely, three call sites away, and reuses coefficients computed by *yet another* module earlier in the same timestep — a real sequencing dependency that would have silently produced wrong physics if assumed instead of traced.
+<img src='/images/w2j-architecture.png' alt="W2J module architecture">
+*Read bottom-to-top like a water column. Green = validated against real data; amber = core formulas with flagged stubs; grey = not started.*
 
-### Reduced physics, clearly flagged — not silently wrong
-
-Faithfully porting every term in the original momentum and transport equations before anything runs end-to-end would mean months with nothing to validate. Instead, each physics module ports the real formulas for its core terms and explicitly zeroes out — and documents in the code, not just a wiki — the terms that need a not-yet-built dependency (turbulence closure, meteorology forcing). Nothing is silently approximated; every simplification is a flagged, temporary scope decision.
-
-### Validate with checks that can actually fail
-
-A test that can't fail isn't a test. Correctness checks throughout this project are built to be falsifiable by a real bug, not just a smoke test:
-
-```
-Zero-flow sanity check:  water surface must stay bit-stable to < 1e-9
-                         over a full simulated year — a bug in the
-                         tridiagonal assembly shows up as drift or NaN,
-                         not a false pass.
-
-Heat conservation check: sum(T x volume) before/after a diffusion step
-                         must match to machine precision — this is what
-                         caught two real bugs (see below), not a
-                         hypothetical edge case.
-```
-
-Architecture
+Two Bugs I Caught
 ======
 
-<img src='/images/w2j-architecture.png'>
-
-Read bottom-to-top, like a water column: input files at the bed, the physics solve
-through the middle depths, the timestepping driver at the surface. **Green** = validated
-against real data or known reference values. **Amber** = real core formulas, with
-specific terms deliberately stubbed and flagged rather than silently approximated.
-**Grey** = not started. `Tridiagonal.jl` is drawn as a shared primitive rather than
-another layer in the stack, since nearly every physics module reaches into it directly.
-
-Bug Found: A Real Regression, Not a Hypothetical
-======
-
-Parallelizing the free-surface solve with `Threads.@threads` was correct on the first pass — bit-identical output confirmed at 1 and 4 threads. But wall-clock time hadn't been checked, and when it was, naive threading made the hot loop **3.6x slower**, not faster:
+**Threading made it 3.6× slower.** Output was correct and tests passed, but timing showed thread-spawn overhead outweighed the work on small grids. A size-adaptive `parallel_foreach`, which only threads above a benchmarked threshold, restored parity or better at every thread count.
 
 | Threads | Naive threading | After fix |
 |---|---|---|
 | 1 | 0.136 ms/step | 0.14 ms/step |
 | 8 | 0.484 ms/step | 0.20 ms/step |
 
-The grid is small enough that `Threads.@threads`'s own spawn overhead outweighed the actual per-column work. The fix — a `parallel_foreach` that only threads above an empirically benchmarked size threshold, picked serial vs. threaded per call — recovered the 1-thread baseline at every thread count, while still threading automatically once a grid is large enough to benefit. Nobody profiles a fix like this without first measuring that the "obvious" optimization made things worse.
-
-Bugs Found: Heat Was Leaking Through the Boundaries
-======
-
-Adding temperature transport meant validating that heat is actually conserved under pure diffusion — no sources, no flow, so total heat should be exactly constant. It wasn't. Two rounds of debugging traced it to the same root cause at both ends of the water column: the raw bathymetry array is genuinely nonzero *above* the current water surface and *at* the lakebed (it reflects the reservoir's full physical shape, not where the model currently truncates it). A uniformly-filled diffusivity field was coupling active layers to phantom cells above the surface and below the bed.
-
-| Check | Before fix | After fix |
-|---|---|---|
-| Single-step heat conservation | ~24% loss over 3,000 steps | ~1e-16 relative (machine precision) |
-| Sharp temperature step profile | didn't reach expected equilibrium | smooths exactly as diffusion predicts |
-
-Results
-======
-
-| Metric | Value |
-|---|---|
-| Test suite | 498/498 passing, at 1 and 4 threads |
-| Full simulated year (26,208 timesteps) | ~2.7 seconds, drift < 1.2e-10 |
-| Heat conservation (post-fix) | ~1e-16 single-step, ~1e-13 over 3,000 steps |
-| Threading regression recovered | 3.6x slowdown → parity or better at every thread count |
-| Fortran source read directly | ~45,000 lines across the modules ported so far |
+**Heat leaked through the boundaries.** Under pure diffusion, total heat should stay constant. Instead ~24% leaked over 3,000 steps, because diffusivity coupled active layers to phantom cells above the surface and below the bed. After the fix, conservation holds to ~1e-16 per step (~1e-13 over 3,000 steps).
 
 Tech Stack
 ======
 
-* **Language:** Julia 1.11
-* **Parallelism:** `Threads.jl` with an empirically-tuned, size-adaptive dispatch (`parallel_foreach`)
-* **Numerics:** Custom Thomas-algorithm tridiagonal solver, shared across every module that needs it
-* **Planned:** `Enzyme.jl` for gradient-based calibration (drove the "no global mutable state" design constraint from day one)
-* **Tooling:** Standalone Excel→YAML control-file converter, a ported subset of the reference model's own input-validation preprocessor
-* **Reference:** Original CE-QUAL-W2 Fortran source (USACE), validated line-by-line
-
-Key Takeaways
-======
-
-**Reading the source beats guessing every time.** Two of the most important findings in this project — a real cross-module sequencing dependency and two boundary-condition bugs — were only catchable by tracing the actual Fortran, not by working from documentation or a plausible mental model.
-
-**"It's correct" and "it's fast" are different claims.** The threading regression shipped as *correct* — bit-identical output, passing tests — while quietly being slower than no threading at all. Only measuring wall-clock time surfaced it.
-
-**A test that can't fail isn't validation.** The zero-drift and heat-conservation checks weren't chosen for convenience; they're the specific checks a real bug in the physics would visibly break.
+Julia 1.11 · Threads.jl with size-adaptive dispatch · custom Thomas-algorithm tridiagonal solver · Enzyme.jl planned for gradient-based calibration · Excel→YAML control-file converter
 
 ---
 
-*Ongoing project — currently validated against real Detroit Reservoir (Oregon) data, with water-quality kinetics, meteorology forcing, and a full Fortran reference-output comparison still ahead.*
+*Ongoing: validated against real Detroit Reservoir (Oregon) data. Water-quality kinetics, meteorology forcing and a full comparison against Fortran reference output are still ahead.*

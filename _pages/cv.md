@@ -11,12 +11,12 @@ redirect_from:
 
 <style>
 .archive h1:not(.page__title){font-size:1.35em;margin:1.8em 0 .6em;padding-bottom:.25em;border-bottom:1px solid #e3e6e8}
-.archive h3{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.35em;font-size:1.02em;margin:1.4em 0 .35em}
+.archive h3{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.35em;font-size:1.02em;margin:2.2em 0 .3em}
 .archive h3 + ul{margin-top:0}
 .cv-org{font-weight:normal;color:#555}
 .cv-date{margin-left:auto;font-weight:normal;color:#888;font-size:.85em;white-space:nowrap}
 .archive h1 + ul li{font-size:.9em;margin:.15em 0}
-.archive h3 + ul li{font-size:.9em;line-height:1.45;margin:.15em 0;color:#444}
+.archive h3 + ul li{font-size:.9em;line-height:1.35;margin:.05em 0;color:#444}
 .cv-resume{display:inline-block;padding:.45em 1em;border:1px solid #1f5f85;border-radius:6px;color:#1f5f85!important;text-decoration:none!important;font-size:.9em}
 .cv-resume:hover{background:#1f5f85;color:#fff!important}
 </style>
