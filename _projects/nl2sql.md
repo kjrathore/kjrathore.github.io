@@ -8,77 +8,55 @@ date: 2023-08-01
 excerpt: "Multi-stage LLM pipeline achieving 91% accuracy that converts plain-English questions into optimized SQL queries, cutting query fulfillment from days to under 3 seconds. Built during AI/ML internship at Seagate Technology."
 ---
 
-What if anyone in your organization could query complex enterprise databases — without writing a single line of SQL? During my internship at Seagate Technology, I designed and built exactly that: a multi-stage LLM pipeline that converts plain-English questions into precise, optimized database queries in real time — cutting query fulfillment from days to seconds.
+<style>
+.nl-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.8em;margin:1em 0 1.6em}
+.nl-kpis div{border:1px solid #e3e6e8;border-radius:8px;padding:.7em .8em;text-align:center}
+.nl-kpis b{display:block;font-size:1.5em;color:#1f5f85;line-height:1.2}
+.nl-kpis span{font-size:.75em;color:#666}
+@media (max-width:600px){.nl-kpis{grid-template-columns:repeat(2,1fr)}}
+.nl-flow{display:flex;flex-wrap:wrap;align-items:center;gap:.4em;margin:1em 0 1.4em;font-size:.78em}
+.nl-flow span{border:1px solid #cfd8de;border-radius:6px;padding:.4em .6em;background:#f7fafc;color:#555;line-height:1.3}
+.nl-flow span b{display:block;color:#222;font-size:1.05em}
+.nl-flow .nl-val{border-color:#1f5f85}
+.nl-flow i{font-style:normal;color:#1f5f85;font-weight:700}
+details{margin:.8em 0} summary{cursor:pointer;color:#1f5f85;font-weight:600}
+</style>
+
+**Seagate Technology · AI/ML Internship · Summer 2023**
+
+An LLM pipeline that lets anyone query enterprise databases in plain English. No SQL needed.
+
+<div class="nl-kpis">
+<div><b>91%</b><span>query accuracy</span></div>
+<div><b>&lt; 3 s</b><span>vs. 2–5 days via tickets</span></div>
+<div><b>&lt; 4%</b><span>error rate, down from ~15%</span></div>
+<div><b>0</b><span>SQL skill required</span></div>
+</div>
 
 The Problem
 ======
 
-Enterprise databases are powerful but inaccessible. At any large manufacturing or tech company, only a small fraction of employees have the SQL skills to extract what they need. Everyone else is either writing brittle ad-hoc queries that break on schema changes, or submitting tickets and waiting days for the data team to fulfill their requests.
+Only a small fraction of employees can write SQL. Everyone else either wrote brittle ad-hoc queries or filed tickets and waited days for the data team.
 
-The gap between *"I need this information to make a decision"* and *"I can actually get it"* is one of the most expensive inefficiencies in large organizations.
-
-The Solution: A Prompt-Engineered LLM Pipeline
+What I Built
 ======
 
-The system uses a layered architecture — not a single LLM call. Each stage is purpose-built to handle a specific failure mode that a naive approach would hit.
+A layered pipeline, not a single LLM call. Each stage handles a specific failure mode.
 
-### Pipeline Architecture
+<div class="nl-flow">
+<span>Question</span><i>→</i><span><b>Intent filter</b>queryable / ambiguous / out of scope</span><i>→</i><span><b>Schema loader</b>only relevant tables</span><i>→</i><span><b>Prompt engine</b>few-shot by query type</span><i>→</i><span><b>LLM</b>candidate SQL</span><i>→</i><span class="nl-val"><b>Validator</b>AST + schema check<br>↺ retry with error on fail</span><i>→</i><span><b>Executor</b>results</span>
+</div>
 
-```
-  User Input (Natural Language)
-          │
-          ▼
-  ┌───────────────────┐
-  │   Intent Filter   │  ← Classifies: queryable / ambiguous / out-of-scope
-  └────────┬──────────┘
-           ▼
-  ┌───────────────────┐
-  │   Schema Loader   │  ← Pulls only relevant table metadata (not full DB)
-  └────────┬──────────┘
-           ▼
-  ┌───────────────────┐
-  │   Prompt Engine   │  ← Few-shot prompts, dynamically selected by query type
-  └────────┬──────────┘
-           ▼
-  ┌───────────────────┐
-  │   LLM Inference   │  ← Generates candidate SQL
-  └────────┬──────────┘
-           ▼
-  ┌───────────────────┐
-  │  Validation Layer │  ← AST parse + schema consistency check
-  └────────┬──────────┘
-           │  ✗ fail → feeds error context back to LLM for retry
-           ▼  ✓ pass
-  ┌───────────────────┐
-  │  Query Executor   │  ← Runs against DB, returns structured results
-  └───────────────────┘
-```
+**What moved accuracy from ~60% to 91%:**
 
-Showcase: Input → Output
+* **Selective schema injection:** load only the relevant tables and columns into the prompt, which cut hallucinated column references by over 70%.
+* **Dynamic few-shot selection:** classify the question (lookup, aggregation, join, time-series, comparison) and load 3–5 examples of that type.
+* **Guardrails:** block destructive statements (DROP, DELETE, UPDATE, DDL) and enforce readable patterns such as CTEs over nested subqueries.
+* **Validation feedback loop:** SQL that fails the AST parse or schema check is sent back with the error for a second pass, recovering ~60% of first-pass failures.
+* **Intent filter:** vague questions ("How are we doing?") get a clarification prompt before any LLM call, so no wasted calls and no made-up SQL.
+
+Example
 ======
-
-Below are representative examples of the conversions the system handles — from simple lookups to multi-table analytical queries with CTEs. Complexity increases with each example.
-
-### Level 1 — Simple Lookup
-
-**Natural Language Input:**
-> *"Show me all products manufactured in Q3 2023"*
-
-**Generated SQL:**
-```sql
-SELECT 
-    p.product_id, 
-    p.product_name, 
-    p.category, 
-    p.manufacture_date
-FROM products p
-WHERE p.manufacture_date BETWEEN '2023-07-01' AND '2023-09-30'
-ORDER BY p.manufacture_date DESC;
-```
-
----
-
-### Level 2 — Filtered Aggregation with JOIN
 
 **Natural Language Input:**
 > *"What's the average yield rate per production line for drives that passed final inspection last month?"*
@@ -100,9 +78,27 @@ GROUP BY pl.line_id, pl.line_name
 ORDER BY avg_yield_rate DESC;
 ```
 
----
+<details markdown="1">
+<summary>More examples: a simple lookup and a multi-table CTE query</summary>
 
-### Level 3 — Multi-Table Analytical Query with CTEs
+### Simple lookup
+
+**Natural Language Input:**
+> *"Show me all products manufactured in Q3 2023"*
+
+**Generated SQL:**
+```sql
+SELECT 
+    p.product_id, 
+    p.product_name, 
+    p.category, 
+    p.manufacture_date
+FROM products p
+WHERE p.manufacture_date BETWEEN '2023-07-01' AND '2023-09-30'
+ORDER BY p.manufacture_date DESC;
+```
+
+### Multi-table analytical query with CTEs
 
 **Natural Language Input:**
 > *"Compare defect rates between the two highest-volume facilities this quarter, broken down by defect category"*
@@ -144,90 +140,13 @@ JOIN facility_volumes fv ON ds.facility_id = fv.facility_id
 ORDER BY fv.facility_name, ds.defect_rate_pct DESC;
 ```
 
----
-
-### Edge Case — Ambiguous Intent (Caught Before SQL Generation)
-
-**Natural Language Input:**
-> *"How are we doing?"*
-
-**System Response:**
-> *Your question is too broad to generate a query. Could you be more specific? For example: production yield, defect rates, inventory levels, or facility performance.*
-
-The intent filter classifies this as non-queryable *before* it ever reaches the LLM inference stage — no wasted API calls, no hallucinated SQL.
-
-Prompt Engineering: The Core Innovation
-======
-
-Getting an LLM to write syntactically valid SQL is easy. Getting it to write *semantically correct* SQL against an unfamiliar enterprise schema — consistently, at scale — is the actual engineering problem. Here's how the prompt strategy was structured:
-
-```python
-SYSTEM_PROMPT = """
-You are an enterprise SQL query assistant. Convert the user's natural 
-language question into a precise SQL query.
-
-RULES:
-1. Only reference tables and columns present in the provided schema.
-2. Use explicit JOINs — never implicit comma joins.
-3. If the question is ambiguous, respond with a clarification request 
-   instead of guessing.
-4. For date-based queries, default to the most recent relevant period 
-   unless the user specifies otherwise.
-5. Prefer CTEs over nested subqueries for readability.
-6. NEVER generate DROP, DELETE, UPDATE, or DDL statements.
-
-SCHEMA CONTEXT:
-{schema_context}
-
-EXAMPLES (selected by query classifier):
-{few_shot_examples}
-
-USER QUESTION:
-{user_input}
-"""
-```
-
-Four techniques drove the jump from prototype to production-grade accuracy:
-
-**Schema injection** — Only the tables and columns likely relevant to the query are loaded into the prompt. A full enterprise schema would blow past the context window and dilute attention; selective injection keeps the LLM focused and cuts hallucinated column references by over 70%.
-
-**Dynamic few-shot selection** — The system classifies the incoming query (lookup / aggregation / join / time-series / comparison) and loads 3–5 curated examples *of that type*. Static examples across all query types performed significantly worse.
-
-**Strict guardrails** — Explicit rules block destructive statements and force the model toward safer, more readable patterns (CTEs over nested subqueries). These aren't suggestions in the prompt — they're enforced constraints.
-
-**Validation feedback loop** — If the generated SQL fails the AST parse or schema consistency check, the error message and the original query are sent back to the LLM for a second pass. This self-correction loop recovered ~60% of first-pass failures.
-
-Results
-======
-
-| Metric | Before (Manual / Ticket Queue) | After (NL2SQL) |
-|---|---|---|
-| Time to query result | 2–5 business days | < 3 seconds |
-| SQL skill required | Intermediate to Advanced | None |
-| Query accuracy (test suite) | N/A | 91% |
-| Error rate | ~15% (typos, wrong schema refs) | < 4% (validator catches remainder) |
-| Non-technical user access | Blocked | Full self-service |
-
-The system didn't just speed up queries — it removed the bottleneck entirely for non-technical stakeholders.
+</details>
 
 Tech Stack
 ======
 
-* **LLM Layer:** OpenAI API (GPT-3.5 / GPT-4), multi-stage prompt chaining
-* **Validation:** AST-based SQL parsing, schema-consistency verification
-* **Backend:** Python, FastAPI
-* **Orchestration:** Apache Airflow (schema refresh & pipeline scheduling)
-* **Database:** PostgreSQL, with abstraction layer for multi-DB compatibility
-
-Key Takeaways
-======
-
-**Prompt engineering is systematic engineering.** The gap between a 60% and 91% accuracy system wasn't a single clever prompt — it was structured few-shot selection, guardrail rules, selective schema injection, and a validation feedback loop working together.
-
-**Democratizing access is the real ROI.** The technical system is impressive on paper, but the actual value was in how many more people could get the data they needed — without bottlenecking the engineering team.
-
-**Production reliability requires layers.** A single LLM call is never enough for enterprise use. The validation layer, intent filter, and graceful fallback for ambiguous inputs turned a prototype into something the organization could trust.
+Python · FastAPI · OpenAI API (GPT-3.5 / GPT-4) with multi-stage prompt chaining · AST-based SQL validation · Apache Airflow (schema refresh and scheduling) · PostgreSQL with a multi-database abstraction layer
 
 ---
 
-*Built during Summer 2023 AI/ML Internship at Seagate Technology LLC. Examples above are representative of the query types and complexity levels handled by the system.*
+*Examples are representative of the query types and complexity the system handled. The code is proprietary to Seagate.*
