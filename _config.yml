@@ -8,7 +8,7 @@
 
 # Basic Site Settings
 locale                   : "en-US"
-title                    : "About Me"
+title                    : "Kunal Rathore"
 title_separator          : "-"
 name                     : &name "Kunal Rathore"
 description              : &description "Kunal Rathore, PhD — Applied AI Scientist working at the intersection of AI and environmental science. Oregon State University · Cetocean."

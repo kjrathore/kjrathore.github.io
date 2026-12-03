@@ -1,5 +1,6 @@
 ---
 title: "Hiking & fun nothing else."
-excerpt: "Hiking <br/><img src='/images/nature/me_mountains_landscape.png'>"
+excerpt: "Hiking, and nothing else"
+thumb: "/images/portfolio_thumbs/hiking.jpg"
 collection: portfolio
 ---

@@ -8,88 +8,86 @@ redirect_from:
 ---
 
 {% include base_path %}
-<a href ="https://kjrathore.github.io/files/Resume_kjrathore.pdf" attributes-list>Resume.pdf</a>  
 
+<style>
+.archive h1:not(.page__title){font-size:1.35em;margin:1.8em 0 .6em;padding-bottom:.25em;border-bottom:1px solid #e3e6e8}
+.archive h3{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.35em;font-size:1.02em;margin:1.4em 0 .35em}
+.archive h3 + ul{margin-top:0}
+.cv-org{font-weight:normal;color:#555}
+.cv-date{margin-left:auto;font-weight:normal;color:#888;font-size:.85em;white-space:nowrap}
+.archive h1 + ul li{font-size:.9em;margin:.15em 0}
+.archive h3 + ul li{font-size:.9em;line-height:1.45;margin:.15em 0;color:#444}
+.cv-resume{display:inline-block;padding:.45em 1em;border:1px solid #1f5f85;border-radius:6px;color:#1f5f85!important;text-decoration:none!important;font-size:.9em}
+.cv-resume:hover{background:#1f5f85;color:#fff!important}
+</style>
+
+<a class="cv-resume" href="{{ base_path }}/files/Resume_kjrathore.pdf">Download Resume (PDF)</a>
 
 Education
 ======
-* Ph.D in Environmental Sciences and Applied AI, 2026
-* Masters in Mathematical Modeling and Simulation, Centre for Modeling & Simulation, Pune, 2019
-* Bachelors in Engineering, Pune University, 2017
+
+### Ph.D., Environmental Sciences & Applied AI <span class="cv-org">· Oregon State University</span> <span class="cv-date">2026</span>
+
+### M.Sc., Mathematical Modeling & Simulation <span class="cv-org">· Centre for Modeling & Simulation, Pune</span> <span class="cv-date">2019</span>
+
+### B.E., Engineering <span class="cv-org">· Pune University</span> <span class="cv-date">2017</span>
 
 Work experience
 ======
-* 2026-Present: **Postdoctoral Scholar**
-  * Oregon State University
-  * Research on the interactions between wind farms and fisheries.
-  * Socio-Environmental Analysis (SEA) Lab, supervisor: [Dr. James Watson, CEOAS, OSU](https://ceoas.oregonstate.edu/directory/james-watson)
 
-* 2026-Present: **Senior Data Scientist**
-  * Cetocean
+### Postdoctoral Scholar <span class="cv-org">· Oregon State University</span> <span class="cv-date">2026 – Present</span>
+* Research on the interactions between wind farms and fisheries.
+* SEA Lab, supervisor: [Dr. James Watson](https://ceoas.oregonstate.edu/directory/james-watson)
 
-* 2023-2026: **Graduate Research Assistant**
-  * Oregon State University
-  * Hybrid Modeling for predicting large and abrupt changes in the environmental systems.
-  * Working with Socio-Environmental Analysis (SEA) Lab on data-driven ecology.
-  * Supervisor: [Dr. James Watson, CEAOS, OSU](https://ceoas.oregonstate.edu/directory/james-watson)
+### Senior Data Scientist <span class="cv-org">· Cetocean</span> <span class="cv-date">2026 – Present</span>
 
+### Graduate Research Assistant <span class="cv-org">· Oregon State University</span> <span class="cv-date">2023 – 2026</span>
+* Hybrid (mechanistic + ML) models for predicting large, abrupt changes in environmental systems.
+* SEA Lab, data-driven ecology. Supervisor: [Dr. James Watson](https://ceoas.oregonstate.edu/directory/james-watson)
 
-* 2022-2023: **Graduate Teaching Assistant**
-  * Oregon State University
-  * Explainable AI for Computer Vision DL models and LLMs, Scientific Machine Learning
-  * Working on Explainable AI project, building human-understandable explanations for DL models.
-  * Supervisor: [Dr. Prasad Tadepalli, EECS, OSU](https://engineering.oregonstate.edu/people/prasad-tadepalli)
+### AI/ML Intern <span class="cv-org">· Seagate Technology</span> <span class="cv-date">Summer 2023</span>
+* Led the integration of Generative AI and LLMs into enterprise applications.
+* Built an LLM pipeline converting natural-language questions into database queries, cutting query time and errors for non-SQL users.
+* Designed and evaluated data processing pipelines that improved overall system performance.
 
-* Summer 2023: **AI/ML Intern**
-  * Seagate Technology LLC
-  * Supervisor: Addishiwot Woldesenbet
-  * Led the integration of Generative AI and Large Language Model (LLM) technologies into enterprise applications.
-  * Developed and optimized LLM models by prompt engineering to convert natural language inquiries into structured and unstructured database queries. This implementation significantly reduced query time, enhanced usability for users unfamiliar with SQL database, and minimized human errors.
-  * Played a key role in the exploration, design, evaluation and implementation of efficient data processing pipelines, thereby improving overall system performance.
+### Graduate Teaching Assistant <span class="cv-org">· Oregon State University</span> <span class="cv-date">2022 – 2023</span>
+* Explainable AI for computer vision models: human-understandable, part-based explanations.
+* Supervisor: [Dr. Prasad Tadepalli](https://engineering.oregonstate.edu/people/prasad-tadepalli)
 
-* 2019 - 2021: **Senior ML Engineer**
-  * Persistent Systems, Pune, INDIA
-  * Supervisor: Dr. Kaustubh Waghmare, Kshitij Deshmukh
-  * Time-Series Forecasting and Anomaly Detection: I developed and implemented algorithms for analyzing network traffic across the organization. This involved the use of time-series forecasting and anomaly detection techniques.
-  * Data Exploration for Machine Learning Models: I conducted extensive data exploration to assess the feasibility of machine learning models for privilege access management applications. This initiative significantly enhanced our network security protocols.
-  * Entity and Link Extraction Models: As part of a large-scale team, I developed models for entity and link extraction. This enabled us to create structured and graphical representations of entertainment news.
-  * Real-Time Sentiment Analysis Platform: I created a state-of-the-art text summarization streaming platform. This platform was used for real-time sentiment analysis, leveraging the latest technology.
+### Senior ML Engineer <span class="cv-org">· Persistent Systems, Pune</span> <span class="cv-date">2019 – 2021</span>
+* Time-series forecasting and anomaly detection on organization-wide network traffic.
+* Feasibility studies of ML for privileged access management, strengthening network security.
+* Entity and link extraction models for structured, graph representations of entertainment news.
+* Real-time streaming platform for text summarization and sentiment analysis.
 
-* Jan-July 2019: **ML Intern**
-  * Persistent Systems, Pune, INDIA
-  * Supervisor: Kshitij Deshmukh
-  * Organizational Network and Data Analytics Tool: I conducted research and development for a tool designed to analyze organizational networks and data. This project involved visualizing the network and interaction of 10k+ employees.
-  * Feedback Summarization and Analytics Tool: I developed a machine learning-based tool for summarizing and analyzing survey feedback. This tool was designed to extract key insights from large volumes of survey data, enabling efficient decision-making for human resources.
-  * Chatbot Performance Enhancement: I designed, reconstructed, and implemented a framework to enhance chatbot performance. This involved the use of human feedback learning to continuously improve the chatbot's responses and overall user experience.
-  * Explanation for Deep Learning models: Implemented and evaluated explainable AI techniques for deep learning models trained on medical image data.
+### ML Intern <span class="cv-org">· Persistent Systems, Pune</span> <span class="cv-date">Jan – Jul 2019</span>
+* Organizational network analytics and visualization for 10k+ employees.
+* ML tool for summarizing and analyzing survey feedback for HR decisions.
+* Human-feedback framework to improve chatbot responses.
+* Explainable AI techniques for deep learning models on medical images.
 
-  
 Skills
 ======
-* **Programming & Tools:** Apache Kafka, Computer Vision, Confluence, CUDA, Data Analysis, Flask, Git, Airflow, Linux/Unix, R, MongoDB, MySQL, NumPy, Postgres, Postman, Pytorch, Natural Language Processing (NLP), Python, MATLAB, Operations Research, HTML/CSS, Excel/Numbers/Sheets, Tensorflow, SQL, Pyspark, Jupyter Notebook, Pytorch, OpenAI API, LangChain
-  * Cloud skills: Microsoft Azure, Microsoft Azure AI studio, AWS, REST APIs, API handling
-  * Statistics and mathematical modeling
-* **Soft Skills**
-  * Inter-Disciplinary Research background, 
-  * Strong problem-solving & computational skills, 
-  * Advanced engineering and modeling skills, 
-  * Software project management, 
-  * Excellent writing and communication skills, 
-  * Experience in conducting research, Writing peer-reviewed publications, 
-  * Monitoring & maintaining deployed models, ensuring scalability, reliability, and performance in production environment.
-* **Interests**
-  * Dynamical Systems
-  * Data Science/ Data-driven modeling
-  * Software & simulation engineering
 
+### Languages & ML
+* Python, R, SQL, MATLAB, Julia · PyTorch, TensorFlow, NumPy, NLP, Computer Vision, LLMs (OpenAI API, LangChain)
+
+### Data & MLOps
+* Kafka, Airflow, PySpark, Postgres, MySQL, MongoDB, Flask, REST APIs, Git, Linux, CUDA
+
+### Cloud
+* AWS, Microsoft Azure, Azure AI Studio
+
+### Strengths
+* Interdisciplinary research · statistics & mathematical modeling · scientific ML & dynamical systems · deploying and maintaining production models · technical writing
 
 Certifications
 ======
-  * AWS Cloud Practitioner, 
-  * Foundation of GIS, 
-  * AgAID Digital AgAth0n 2023 - Participant, 
-  * Responsible AI Algorithms Design: LinkedinLearning, 
-  * AI for Marketing: LinkedinLearning,
+* AWS Cloud Practitioner
+* Foundations of GIS
+* AgAID Digital AgAthon 2023 (participant)
+* Responsible AI Algorithm Design (LinkedIn Learning)
+* AI for Marketing (LinkedIn Learning)
 
 
 Publications
@@ -106,9 +104,9 @@ Talks
   
 Teaching Assistance
 ======
-  * Computer Vision
-  * Data Structures and Algorithm
-  * Engineering+: Algorithmic Thinking
+* Computer Vision
+* Data Structures and Algorithms
+* Engineering+: Algorithmic Thinking
   
 Leadership
 ======

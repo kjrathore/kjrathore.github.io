@@ -1,5 +1,5 @@
 ---
-title: "Generating Part-based Global Explnations via Correspondence"
+title: "Generating Part-based Global Explanations via Correspondence"
 collection: publications
 permalink: /publication/2024-08-15-paper-title-number-3
 excerpt: 

@@ -1,6 +1,7 @@
 ---
 permalink: /
 title: "About me"
+og_title: "Kunal Rathore — Applied AI Scientist"
 author_profile: true
 redirect_from: 
   - /about/
@@ -21,6 +22,7 @@ I'm Kunal Rathore, an Applied AI Scientist with a PhD in Environmental Sciences 
 
 * **[NL2SQL](/projects/nl2sql)**: plain-English questions to SQL at Seagate, 91% accurate and answered in under 3 seconds.
 * **[CatRisk](/projects/catrisk_hurricane)**: a 10,000-year hurricane loss simulation that prices insurance risk per property.
+* **[W2J](/projects/w2j)**: a 40-year-old, ~45,000-line Fortran reservoir model rebuilt in Julia for parallel, differentiable simulation.
 * **[Hybrid HAB](/projects/hybrid_hab)**: digital twins that predict harmful algal blooms in reservoirs (USACE-funded).
 * **[C-Star](/projects/c_star)**: hybrid models that detect hidden drivers of ecosystem regime shifts.
 * **[GEPC](/projects/gepc)**: explainable AI for image models ([IJCAI 2024 XAI Workshop](https://arxiv.org/html/2509.15393v1)).

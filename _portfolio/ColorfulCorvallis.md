@@ -1,6 +1,7 @@
 ---
 title: "Colorful Corvallis"
-excerpt: "Blooming Beauties: colored memories I can not ever leave behind!!  <br/><img src='/images/flowers/IMG_4846.JPG'>"
+excerpt: "Blooming beauties: colored memories I can never leave behind"
+thumb: "/images/portfolio_thumbs/corvallis_flowers.jpg"
 collection: portfolio
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: "Passion to Engineer Something!!"
-excerpt: "Undergrad Adventures: Formula Student Competitions <br/><img src='/images/team_revolution/TR_car.png'>"
+excerpt: "Undergrad adventures: Formula Student competitions"
+thumb: "/images/portfolio_thumbs/formula_student.jpg"
 collection: portfolio
 ---
 
