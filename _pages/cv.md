@@ -19,6 +19,14 @@ Education
 
 Work experience
 ======
+* 2026-Present: **Postdoctoral Scholar**
+  * Oregon State University
+  * Research on the interactions between wind farms and fisheries.
+  * Socio-Environmental Analysis (SEA) Lab, supervisor: [Dr. James Watson, CEOAS, OSU](https://ceoas.oregonstate.edu/directory/james-watson)
+
+* 2026-Present: **Senior Data Scientist**
+  * Cetocean
+
 * 2023-2026: **Graduate Research Assistant**
   * Oregon State University
   * Hybrid Modeling for predicting large and abrupt changes in the environmental systems.

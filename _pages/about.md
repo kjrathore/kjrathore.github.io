@@ -15,7 +15,7 @@ I'm Kunal Rathore — an Applied AI Scientist with PhD in Environmental Sciences
 
 My work spans **Generative AI & LLMs**, **Scientific Machine Learning**, **Explainable AI**, **Computer Vision**, and **Data-driven Predictive Modeling** from enterprise NL-to-SQL pipelines and real-time sentiment platforms to digital twin models for environmental forecasting.
 
-Currently, I research with Prof. James Watson at the [Socio-Environmental Analysis (SEA)](https://jrwatson.ceoas.oregonstate.edu/about/) Lab, developing hybrid AI models that combine mechanistic science with deep learning for ecosystem prediction and critical transition detection.
+Currently, I'm a **Postdoctoral Scholar at Oregon State University**, working with Prof. James Watson at the [Socio-Environmental Analysis (SEA)](https://jrwatson.ceoas.oregonstate.edu/about/) Lab on the interactions between **wind farms and fisheries**, and continuing to develop hybrid AI models that combine mechanistic science with deep learning for ecosystem prediction and critical transition detection. I'm also a **Senior Data Scientist at Cetocean**.
 
 **Featured Projects — [View All →](/projects/)**
 
