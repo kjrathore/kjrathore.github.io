@@ -35,6 +35,8 @@ A from-scratch Julia rebuild of CE-QUAL-W2, the ~45,000-line Fortran reservoir m
 <div><b>1e-16</b><span>heat conservation error, down from 24% loss</span></div>
 </div>
 
+<div class="links"><a href="https://github.com/kjrathore/CE-QUAL-W2_JULIA">View code on GitHub</a></div>
+
 The Problem
 ======
 

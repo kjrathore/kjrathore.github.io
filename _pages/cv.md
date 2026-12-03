@@ -19,6 +19,13 @@ redirect_from:
 .archive h3 + ul li{font-size:.9em;line-height:1.35;margin:.05em 0;color:#444}
 .cv-resume{display:inline-block;padding:.45em 1em;border:1px solid #1f5f85;border-radius:6px;color:#1f5f85!important;text-decoration:none!important;font-size:.9em}
 .cv-resume:hover{background:#1f5f85;color:#fff!important}
+.cv-compact h3{margin:.35em 0}
+.cv-compact h3 + ul{margin-bottom:.2em}
+.cv-compact ul + h3{margin-top:.8em}
+.cv-timeline{position:relative;border-left:2px solid #d5dde3;margin-left:8px;padding-left:22px}
+.cv-timeline h3{position:relative;margin-top:1.6em}
+.cv-timeline h3:first-child{margin-top:.6em}
+.cv-timeline h3::before{content:"";position:absolute;left:-31px;top:.3em;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #1f5f85}
 </style>
 
 <a class="cv-resume" href="{{ base_path }}/files/Resume_kjrathore.pdf">Download Resume (PDF)</a>
@@ -26,14 +33,20 @@ redirect_from:
 Education
 ======
 
+<div class="cv-compact" markdown="1">
+
 ### Ph.D., Environmental Sciences & Applied AI <span class="cv-org">· Oregon State University</span> <span class="cv-date">2026</span>
 
 ### M.Sc., Mathematical Modeling & Simulation <span class="cv-org">· Centre for Modeling & Simulation, Pune</span> <span class="cv-date">2019</span>
 
 ### B.E., Engineering <span class="cv-org">· Pune University</span> <span class="cv-date">2017</span>
 
+</div>
+
 Work experience
 ======
+
+<div class="cv-timeline" markdown="1">
 
 ### Postdoctoral Scholar <span class="cv-org">· Oregon State University</span> <span class="cv-date">2026 – Present</span>
 * Research on the interactions between wind farms and fisheries.
@@ -66,8 +79,12 @@ Work experience
 * Human-feedback framework to improve chatbot responses.
 * Explainable AI techniques for deep learning models on medical images.
 
+</div>
+
 Skills
 ======
+
+<div class="cv-compact" markdown="1">
 
 ### Languages & ML
 * Python, R, SQL, MATLAB, Julia · PyTorch, TensorFlow, NumPy, NLP, Computer Vision, LLMs (OpenAI API, LangChain)
@@ -80,6 +97,8 @@ Skills
 
 ### Strengths
 * Interdisciplinary research · statistics & mathematical modeling · scientific ML & dynamical systems · deploying and maintaining production models · technical writing
+
+</div>
 
 Certifications
 ======
