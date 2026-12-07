@@ -28,7 +28,7 @@ redirect_from:
 .cv-timeline h3::before{content:"";position:absolute;left:-31px;top:.3em;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #1f5f85}
 </style>
 
-<a class="cv-resume" href="{{ base_path }}/files/Resume_kjrathore.pdf">Download Resume (PDF)</a>
+<a class="cv-resume" href="{{ base_path }}/files/Kunal_Rathore_Resume.pdf">Download Resume (PDF)</a>
 
 Education
 ======

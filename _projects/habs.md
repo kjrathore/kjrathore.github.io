@@ -8,6 +8,7 @@ location: "Corvallis, OR, USA"
 order: 5
 tagline: "Graduate research · USACE-funded"
 excerpt: "Digital twins that predict harmful algal blooms in reservoirs by coupling process-based models with machine learning."
+thumb: "/images/project_tiles/habs.jpg"
 ---
 
 <style>

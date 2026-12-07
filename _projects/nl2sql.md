@@ -8,6 +8,7 @@ date: 2023-08-01
 order: 1
 tagline: "Industry · Seagate Technology"
 excerpt: "Plain-English questions to SQL with a multi-stage LLM pipeline: 91% accuracy, answers in under 3 seconds instead of days."
+thumb: "/images/project_tiles/nl2sql.jpg"
 ---
 
 <style>
