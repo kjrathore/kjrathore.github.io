@@ -21,6 +21,7 @@ I'm Kunal Rathore, an Applied AI Scientist with a PhD in Environmental Sciences 
 **Featured Projects — [View All →](/projects/)**
 
 * **[NL2SQL](/projects/nl2sql)**: plain-English questions to SQL at Seagate, 91% accurate and answered in under 3 seconds.
+* **[Greenwashing Risk Analyzer](/projects/esg_greenwashing)**: an LLM pipeline that audits corporate sustainability reports, scoring 11 transparent risk indicators with every claim traced to its source page.
 * **[CatRisk](/projects/catrisk_hurricane)**: a 10,000-year hurricane loss simulation that prices insurance risk per property.
 * **[W2J](/projects/w2j)**: a 40-year-old, ~45,000-line Fortran reservoir model rebuilt in Julia for parallel, differentiable simulation.
 * **[Hybrid HAB](/projects/hybrid_hab)**: digital twins that predict harmful algal blooms in reservoirs (USACE-funded).
