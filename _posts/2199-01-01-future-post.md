@@ -7,6 +7,7 @@ tags:
   - root-cause-analysis
   - process-improvement
   - management
+thumb: "/images/post_tiles/rca.jpg"
 ---
 
 In today's complex operational environments, problems are inevitable, but their recurrence doesn't have to be. Whether you're managing manufacturing processes, academic research projects, service delivery systems, or hospitality operations, the ability to identify and address root causes rather than just symptoms can mean the difference between temporary fixes and lasting solutions.

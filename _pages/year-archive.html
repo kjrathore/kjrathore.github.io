@@ -12,8 +12,19 @@ redirect_from:
 {% for post in site.posts %}
   {% capture year %}{{ post.date | date: '%Y' }}{% endcapture %}
   {% if year != written_year %}
+    {% unless forloop.first %}</div>{% endunless %}
     <h2 id="{{ year | slugify }}" class="archive__subtitle">{{ year }}</h2>
+    <div class="pj-list">
     {% capture written_year %}{{ year }}{% endcapture %}
   {% endif %}
-  {% include archive-single.html %}
+  <a class="pj-card" href="{{ base_path }}{{ post.url }}">
+    {% if post.thumb %}<img class="pj-thumb" src="{{ base_path }}{{ post.thumb }}" alt="" loading="lazy">{% endif %}
+    <div class="pj-body">
+      <div class="pj-tag">{% for t in post.tags limit:2 %}{{ t }}{% unless forloop.last %} · {% endunless %}{% endfor %}</div>
+      <h3>{{ post.title }}</h3>
+      <p>{{ post.excerpt | strip_html | truncatewords: 30 }}</p>
+      <div class="pj-date">{{ post.date | date: "%B %-d, %Y" }}</div>
+    </div>
+  </a>
+  {% if forloop.last %}</div>{% endif %}
 {% endfor %}

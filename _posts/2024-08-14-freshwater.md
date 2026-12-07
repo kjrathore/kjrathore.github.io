@@ -6,6 +6,7 @@ tags:
   - Water
   - Ecology
   - Emergent nature
+thumb: "/images/post_tiles/freshwater.jpg"
 ---
 
 I am writing this post to introduce how interesting is the world of ecology. Specifically I want to share my experiences with the "Fresh Water Ecology" course at OSU, which has shown me a completely different perspective of looking at nature. How? lets get into the details.

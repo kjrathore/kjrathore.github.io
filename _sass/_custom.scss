@@ -34,3 +34,16 @@
   margin-top: 1.6em;
   font-size: 0.95em;
 }
+
+/* Card lists: Projects and Blog Posts */
+.pj-list{display:grid;gap:1em;margin-top:1em}
+.pj-card{display:flex;gap:1.1em;align-items:center;border:1px solid #e3e6e8;border-radius:8px;padding:.8em;text-decoration:none!important;color:inherit!important;transition:box-shadow .2s,transform .2s}
+.pj-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.1);transform:translateY(-2px)}
+.pj-thumb{flex:0 0 168px;width:168px;aspect-ratio:4/3;object-fit:cover;border-radius:6px;margin:0}
+.pj-body{min-width:0}
+@media (max-width:600px){.pj-card{flex-direction:column;align-items:stretch}.pj-thumb{width:100%;flex-basis:auto}}
+.pj-tag{font-size:.7em;letter-spacing:.08em;text-transform:uppercase;color:#1f5f85;font-weight:700}
+.pj-card h3{margin:.25em 0 .35em;font-size:1.05em;line-height:1.3}
+.pj-card p{margin:0;font-size:.85em;color:#555;line-height:1.45}
+.pj-date{font-size:.75em;color:#888;margin-top:.3em}
+.pj-list + .archive__subtitle{margin-top:1.4em}

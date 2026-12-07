@@ -7,6 +7,7 @@ tags:
   - Wildlife
   - Ecology
   - Recreation
+thumb: "/images/post_tiles/wildlife.jpg"
 ---
 
 ![Who scares wildlife more: your boots or your car?](/images/Who_scares_wildlife.png)
