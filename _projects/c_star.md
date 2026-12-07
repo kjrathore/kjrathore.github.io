@@ -5,7 +5,7 @@ type: "Graduate Research"
 permalink: /projects/c_star
 date: 2024-10-03
 location: "Corvallis, OR, USA"
-order: 5
+order: 6
 tagline: "Graduate research · NSF-funded"
 excerpt: "Hybrid models that detect the hidden driver of an ecosystem collapse from population data alone, before the tipping point."
 ---
