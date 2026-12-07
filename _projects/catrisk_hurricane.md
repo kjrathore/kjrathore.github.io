@@ -37,7 +37,7 @@ A probabilistic catastrophe model, the same class of system as Verisk/AIR and Mo
 <div><b>50 MB</b><span>peak RAM, down from a multi-GB crash</span></div>
 </div>
 
-<div class="links"><a href="https://github.com/kjrathore/CatRisk_HurricanLoss">View code on GitHub</a><a href="https://github.com/kjrathore/CatRisk_HurricanLoss/blob/main/CatRisk_hurricane_arxiv_v1.pdf">Technical write-up (PDF)</a></div>
+<div class="links"><a href="https://github.com/kjrathore/CatRisk_HurricanLoss">View code on GitHub</a><a href="https://doi.org/10.31223/X5DV48">Preprint (EarthArXiv)</a><a href="https://theprimary.com/science/2026-12-05/cyclone-parcel-risk-models">Featured in Primary</a></div>
 
 The Problem
 ======

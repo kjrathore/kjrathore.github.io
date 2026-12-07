@@ -26,9 +26,31 @@ redirect_from:
 .cv-timeline h3{position:relative;margin-top:1.6em}
 .cv-timeline h3:first-child{margin-top:.6em}
 .cv-timeline h3::before{content:"";position:absolute;left:-31px;top:.3em;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #1f5f85}
+.cv-actions{display:flex;flex-wrap:wrap;gap:.6em}
+.cv-actions button.cv-resume{background:#fff;cursor:pointer;font:inherit;font-size:.9em}
+.cv-print-head{display:none}
+@media print{
+ @page{margin:14mm 14mm}
+ .sidebar,.cv-actions,.masthead,.page__footer{display:none!important}
+ #main,.archive{width:100%!important;max-width:none!important;float:none!important;margin:0!important;padding:0!important}
+ .archive .page__title{display:none}
+ .cv-print-head{display:block;margin:0 0 .6em}
+ .cv-print-head strong{font-size:1.6em;display:block}
+ .cv-print-head span{font-size:.85em;color:#444}
+ .archive{font-size:11pt}
+ .archive h1:not(.page__title){margin:1.1em 0 .4em;break-after:avoid}
+ .archive h3{break-after:avoid}
+ .archive h3 + ul{break-inside:avoid}
+ a{color:#000!important;text-decoration:none!important}
+}
 </style>
 
-<a class="cv-resume" href="{{ base_path }}/files/Kunal_Rathore_Resume.pdf">Download Resume (PDF)</a>
+<div class="cv-print-head"><strong>Kunal Rathore, PhD</strong><span>Applied AI Scientist · kj_rathore@outlook.com · linkedin.com/in/kjrathore · kjrathore.github.io</span></div>
+
+<div class="cv-actions">
+<a class="cv-resume" href="{{ base_path }}/files/Kunal_Rathore_Resume.pdf">Download 1-page Resume (PDF)</a>
+<button class="cv-resume" type="button" onclick="window.print()">Download CV</button>
+</div>
 
 Education
 ======
@@ -37,7 +59,7 @@ Education
 
 ### Ph.D., Environmental Sciences & Applied AI <span class="cv-org">· Oregon State University</span> <span class="cv-date">2026</span>
 
-### M.Sc., Mathematical Modeling & Simulation <span class="cv-org">· Centre for Modeling & Simulation, Pune</span> <span class="cv-date">2019</span>
+### M.Tech., Mathematical Modeling & Simulation <span class="cv-org">· Centre for Modeling & Simulation, Pune</span> <span class="cv-date">2019</span>
 
 ### B.E., Engineering <span class="cv-org">· Pune University</span> <span class="cv-date">2017</span>
 
@@ -121,6 +143,16 @@ Talks
     {% include archive-single-talk-cv.html  %}
   {% endfor %}</ul>
   
+Media Coverage
+======
+
+<div class="cv-compact" markdown="1">
+
+### Site-specific models calculate how tropical cyclones damage individual coastal buildings <span class="cv-org">· Primary</span> <span class="cv-date">Dec 2026</span>
+* News article featuring my probabilistic catastrophe risk model preprint ([EarthArXiv](https://eartharxiv.org/repository/view/15152/)), with interview quotes. [Read the article](https://theprimary.com/science/2026-12-05/cyclone-parcel-risk-models)
+
+</div>
+
 Teaching Assistance
 ======
 * Computer Vision

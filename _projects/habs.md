@@ -32,6 +32,8 @@ Digital twins of reservoirs that predict harmful algal blooms before they happen
 
 <img src='/images/Lake-Erie-harmful-algal-blooms.jpg' alt="Harmful algal bloom in Lake Erie" style="width:100%;max-height:300px;object-fit:cover;border-radius:6px">
 
+<div class="links"><a href="https://doi.org/10.1016/j.envsoft.2026.107219">Read the paper (Environmental Modelling &amp; Software)</a></div>
+
 <div class="kp">
 <div><b>USACE</b><span>funded research</span></div>
 <div><b>3 models</b><span>watershed + hydrodynamic + ML</span></div>
@@ -68,7 +70,8 @@ Why It Matters
 Publication
 ======
 
-**[Integrating Process-Based Watershed and Hydrodynamic Models with Machine Learning for Harmful Algal Bloom Prediction in Reservoirs](/publication/2026-12-hab-reservoirs)**
+**[Integrating Process-Based Watershed and Hydrodynamic Models with Machine Learning for Harmful Algal Bloom Prediction in Reservoirs](https://doi.org/10.1016/j.envsoft.2026.107219)**  
+Rathore, Woodill, Ryder & Watson · *Environmental Modelling & Software*, vol. 208, 107219
 
 Related: [W2J](/projects/w2j), a Julia rebuild of the CE-QUAL-W2 reservoir model.
 
