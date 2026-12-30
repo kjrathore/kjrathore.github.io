@@ -6,6 +6,7 @@ permalink: /projects/gepc
 date: 2024-01-01
 location: "Corvallis, OR, USA"
 order: 7
+group: ai
 tagline: "Graduate research · IJCAI 2024 XAI"
 excerpt: "Part-based explanations of image classifiers: 84.28% label-transfer accuracy with 85% less annotation."
 thumb: "/images/project_tiles/xai.jpg"

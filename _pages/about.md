@@ -23,7 +23,7 @@ redirect_from:
 </div>
 
 
-I'm Kunal Rathore, an Applied AI Scientist with a PhD in Environmental Sciences from [Oregon State University](https://oregonstate.edu/). I build hybrid models that combine process-based science with machine learning, for water quality, ecosystems and climate risk.
+I'm Kunal Rathore, an Applied AI Scientist with a PhD in Environmental Sciences and Applied AI from [Oregon State University](https://oregonstate.edu/). I build hybrid models that combine process-based science with machine learning, for water quality, ecosystems and climate risk.
 
 **Now:** Postdoctoral Scholar at OSU's [SEA Lab](https://jrwatson.ceoas.oregonstate.edu/about/) with Prof. James Watson (wind farms & fisheries) · Senior Data Scientist at Cetocean  
 **Before:** Production ML at [Seagate Technology](https://www.seagate.com/) and [Persistent Systems](https://www.persistent.com/)  
@@ -32,22 +32,29 @@ I'm Kunal Rathore, an Applied AI Scientist with a PhD in Environmental Sciences 
 <style>
 .hp-head{display:flex;justify-content:space-between;align-items:baseline;margin:1.6em 0 .7em}
 .hp-head b{font-size:1.1em}
-.hp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin:0 0 2em}
-.hp a{display:flex;flex-direction:column;padding:18px;border:1px solid #e3e6e8;border-radius:8px;overflow:hidden;background:#fff;color:inherit!important;text-decoration:none!important;transition:border-color .15s,box-shadow .15s}
+.hp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;margin:0 0 2em}
+.hp a{display:flex;flex-direction:column;padding:24px 38px;border:1px solid #e3e6e8;border-radius:8px;overflow:hidden;background:#fff;color:inherit!important;text-decoration:none!important;transition:border-color .15s,box-shadow .15s}
 .hp a:hover,.hp a:focus-visible{border-color:#1f5f85;box-shadow:0 3px 12px rgba(31,95,133,.18)}
 .hp img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin:0;border-radius:6px}
 .hp span{display:block}
 .hp .hp-tag{padding-top:11px;font-size:.65em;color:#1f5f85;font-weight:600}
 .hp .hp-name{font-size:1.02em;font-weight:700;line-height:1.25;color:#2b3a45;margin:.15em 0}
 .hp .hp-sub{font-size:.76em;line-height:1.4;color:#555}
+@media (max-width:768px){.hp{gap:28px}.hp a{padding:18px}}
 @media (max-width:480px){.hp{gap:16px}.hp a{padding:9px}}
 </style>
 
-<div class="hp-head"><b>Featured Projects</b><a href="/projects/">View all →</a></div>
+<div class="hp-head"><b>Scientific ML</b><a href="/projects/">View all →</a></div>
 
 {% assign projects = site.projects | sort: "order" %}
 <div class="hp">
-{% for post in projects %}{% assign parts = post.title | split: ": " %}<a href="{{ post.url }}"><img src="{{ post.thumb }}" alt="" loading="lazy"><span class="hp-tag">{{ post.tagline }}</span><span class="hp-name">{{ parts[0] }}</span><span class="hp-sub">{{ parts[1] }}</span></a>
+{% for post in projects %}{% if post.group == "sciml" %}{% assign parts = post.title | split: ": " %}<a href="{{ post.url }}"><img src="{{ post.thumb }}" alt="" loading="lazy"><span class="hp-tag">{{ post.tagline }}</span><span class="hp-name">{{ parts[0] }}</span><span class="hp-sub">{{ parts[1] }}</span></a>{% endif %}
+{% endfor %}</div>
+
+<div class="hp-head"><b>AI/ML Engineering</b></div>
+
+<div class="hp">
+{% for post in projects %}{% if post.group == "ai" %}{% assign parts = post.title | split: ": " %}<a href="{{ post.url }}"><img src="{{ post.thumb }}" alt="" loading="lazy"><span class="hp-tag">{{ post.tagline }}</span><span class="hp-name">{{ parts[0] }}</span><span class="hp-sub">{{ parts[1] }}</span></a>{% endif %}
 {% endfor %}</div>
 
 Open to collaborations. Feel free to connect.

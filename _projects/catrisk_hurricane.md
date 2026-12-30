@@ -6,6 +6,7 @@ image: "https://kjrathore.github.io/images/catrisk/portfolio_spatial_accumulatio
 date: 2026-06-22
 summary: "An enterprise-scale probabilistic catastrophe model that turns 170 years of NOAA storm data and US economic data into a 10,000-year hurricane loss simulation — pricing insurance risk down to the individual property."
 order: 3
+group: sciml
 tagline: "Independent project · Catastrophe risk"
 excerpt: "A 10,000-year hurricane simulation that prices insured losses on a $39.01B property portfolio, engineered to run in 50 MB of RAM."
 thumb: "/images/project_tiles/catrisk.jpg"

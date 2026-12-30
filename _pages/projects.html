@@ -9,8 +9,9 @@ author_profile: true
 
 
 {% assign projects = site.projects | sort: "order" %}
+<h2>Scientific ML</h2>
 <div class="pj-list">
-{% for post in projects %}
+{% for post in projects %}{% if post.group == "sciml" %}
   <a class="pj-card" href="{{ base_path }}{{ post.url }}">
     {% if post.thumb %}<img class="pj-thumb" src="{{ base_path }}{{ post.thumb }}" alt="" loading="lazy">{% endif %}
     <div class="pj-body">
@@ -19,5 +20,19 @@ author_profile: true
       <p>{{ post.excerpt | strip_html }}</p>
     </div>
   </a>
-{% endfor %}
+{% endif %}{% endfor %}
+</div>
+
+<h2>AI/ML Engineering</h2>
+<div class="pj-list">
+{% for post in projects %}{% if post.group == "ai" %}
+  <a class="pj-card" href="{{ base_path }}{{ post.url }}">
+    {% if post.thumb %}<img class="pj-thumb" src="{{ base_path }}{{ post.thumb }}" alt="" loading="lazy">{% endif %}
+    <div class="pj-body">
+      <div class="pj-tag">{{ post.tagline }}</div>
+      <h3>{{ post.title }}</h3>
+      <p>{{ post.excerpt | strip_html }}</p>
+    </div>
+  </a>
+{% endif %}{% endfor %}
 </div>

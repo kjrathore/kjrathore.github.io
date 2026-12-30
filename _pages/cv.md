@@ -75,6 +75,9 @@ Work experience
 * SEA Lab, supervisor: [Dr. James Watson](https://ceoas.oregonstate.edu/directory/james-watson)
 
 ### Senior Data Scientist <span class="cv-org">· Cetocean</span> <span class="cv-date">2026 – Present</span>
+* Risk: ML models that forecast coastal hazards from satellite and climate data.
+* Engineering: labeling pipeline and training set for satellite event detection.
+* Research: evaluating which imagery sources can support reliable risk analysis.
 
 ### Graduate Research Assistant <span class="cv-org">· Oregon State University</span> <span class="cv-date">2023 – 2026</span>
 * Hybrid (mechanistic + ML) models for predicting large, abrupt changes in environmental systems.

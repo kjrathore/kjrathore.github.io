@@ -6,6 +6,7 @@ permalink: /projects/c_star
 date: 2024-10-03
 location: "Corvallis, OR, USA"
 order: 6
+group: sciml
 tagline: "Graduate research · NSF-funded"
 excerpt: "Hybrid models that detect the hidden driver of an ecosystem collapse from population data alone, before the tipping point."
 thumb: "/images/project_tiles/c_star.jpg"

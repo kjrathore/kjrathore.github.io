@@ -6,6 +6,7 @@ image: "https://kjrathore.github.io/images/esg/web/dashboard_overview.jpg"
 date: 2026-12-06
 summary: "An end-to-end pipeline that reads 100-page corporate sustainability reports, extracts every environmental claim with a verified quote, and scores transparent greenwashing risk indicators in an interactive dashboard."
 order: 2
+group: ai
 tagline: "Independent project · ESG risk analytics"
 excerpt: "Reads sustainability reports, extracts claims with page-verified quotes, and scores 11 transparent greenwashing risk indicators. Every score traces back to the sentence it came from."
 thumb: "/images/project_tiles/esg.jpg"

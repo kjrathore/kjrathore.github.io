@@ -6,6 +6,7 @@ image: "https://kjrathore.github.io/images/airguard/web/dashboard.jpg"
 date: 2026-12-29
 summary: "A two-layer security service for AI agents: a fine-tuned 0.5B language model detects prompt injection, and a rule-based tool policy limits the damage when the model misses."
 order: 1.5
+group: ai
 tagline: "Independent project · AI security"
 excerpt: "A fine-tuned 0.5B language model detects prompt injection, and a rule-based policy stops sensitive data from leaving when the model misses."
 thumb: "/images/project_tiles/air_guard.jpg"
