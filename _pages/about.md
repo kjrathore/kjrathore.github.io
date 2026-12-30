@@ -29,16 +29,26 @@ I'm Kunal Rathore, an Applied AI Scientist with a PhD in Environmental Sciences 
 **Before:** Production ML at [Seagate Technology](https://www.seagate.com/) and [Persistent Systems](https://www.persistent.com/)  
 **Focus:** Scientific ML · Generative AI & LLMs · Explainable AI · Computer Vision
 
-**Featured Projects — [View All →](/projects/)**
+<style>
+.hp-head{display:flex;justify-content:space-between;align-items:baseline;margin:1.6em 0 .7em}
+.hp-head b{font-size:1.1em}
+.hp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em;margin:0 0 1.6em}
+.hp a{display:flex;flex-direction:column;border:1px solid #e3e6e8;border-radius:8px;overflow:hidden;background:#fff;color:inherit!important;text-decoration:none!important;transition:border-color .15s,box-shadow .15s}
+.hp a:hover,.hp a:focus-visible{border-color:#1f5f85;box-shadow:0 3px 12px rgba(31,95,133,.18)}
+.hp img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin:0;border-radius:0;border-bottom:1px solid #e3e6e8}
+.hp span{display:block;padding:0 14px}
+.hp .hp-tag{padding-top:11px;font-size:.65em;color:#1f5f85;font-weight:600}
+.hp .hp-name{font-size:1.02em;font-weight:700;line-height:1.25;color:#2b3a45;margin:.15em 0}
+.hp .hp-sub{padding-bottom:14px;font-size:.76em;line-height:1.4;color:#555}
+@media (max-width:480px){.hp{gap:.6em}.hp span{padding:0 9px}}
+</style>
 
-* **[NL2SQL](/projects/nl2sql)**: plain-English questions to SQL at Seagate, 91% accurate and answered in under 3 seconds.
-* **[AIR-Guard](/projects/air_guard)**: a security layer for AI agents that pairs a fine-tuned 0.5B prompt-injection detector with rules that limit the damage when it misses.
-* **[Greenwashing Risk Analyzer](/projects/esg_greenwashing)**: an LLM pipeline that audits corporate sustainability reports, scoring 11 transparent risk indicators with every claim traced to its source page.
-* **[CatRisk](/projects/catrisk_hurricane)**: a 10,000-year hurricane loss simulation that prices insurance risk per property.
-* **[W2J](/projects/w2j)**: a 40-year-old, ~45,000-line Fortran reservoir model rebuilt in Julia for parallel, differentiable simulation.
-* **[Hybrid HAB](/projects/hybrid_hab)**: digital twins that predict harmful algal blooms in reservoirs (USACE-funded).
-* **[C-Star](/projects/c_star)**: hybrid models that detect hidden drivers of ecosystem regime shifts.
-* **[GEPC](/projects/gepc)**: explainable AI for image models ([IJCAI 2024 XAI Workshop](https://arxiv.org/html/2509.15393v1)).
+<div class="hp-head"><b>Featured Projects</b><a href="/projects/">View all →</a></div>
+
+{% assign projects = site.projects | sort: "order" %}
+<div class="hp">
+{% for post in projects %}{% assign parts = post.title | split: ": " %}<a href="{{ post.url }}"><img src="{{ post.thumb }}" alt="" loading="lazy"><span class="hp-tag">{{ post.tagline }}</span><span class="hp-name">{{ parts[0] }}</span><span class="hp-sub">{{ parts[1] }}</span></a>
+{% endfor %}</div>
 
 Open to collaborations. Feel free to connect.
 
