@@ -9,6 +9,7 @@ order: 3
 tagline: "Independent project · Catastrophe risk"
 excerpt: "A 10,000-year hurricane simulation that prices insured losses on a $39.01B property portfolio, engineered to run in 50 MB of RAM."
 thumb: "/images/project_tiles/catrisk.jpg"
+share_image: "/images/share/catrisk.jpg"
 ---
 
 <style>

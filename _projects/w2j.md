@@ -8,6 +8,7 @@ order: 4
 tagline: "Independent project · Software engineering"
 excerpt: "A ~45,000-line Fortran reservoir model rebuilt in Julia for parallel, differentiable simulation, with 498/498 tests passing."
 thumb: "/images/project_tiles/w2j.jpg"
+share_image: "/images/share/w2j.jpg"
 ---
 
 <style>

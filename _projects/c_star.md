@@ -9,6 +9,7 @@ order: 6
 tagline: "Graduate research · NSF-funded"
 excerpt: "Hybrid models that detect the hidden driver of an ecosystem collapse from population data alone, before the tipping point."
 thumb: "/images/project_tiles/c_star.jpg"
+share_image: "/images/share/c_star.jpg"
 ---
 
 <style>

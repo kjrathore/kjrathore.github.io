@@ -9,6 +9,7 @@ order: 1.5
 tagline: "Independent project · AI security"
 excerpt: "A fine-tuned 0.5B language model detects prompt injection, and a rule-based policy stops sensitive data from leaving when the model misses."
 thumb: "/images/project_tiles/air_guard.jpg"
+share_image: "/images/share/air_guard.jpg"
 ---
 
 <style>

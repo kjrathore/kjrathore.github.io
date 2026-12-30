@@ -9,6 +9,7 @@ order: 7
 tagline: "Graduate research · IJCAI 2024 XAI"
 excerpt: "Part-based explanations of image classifiers: 84.28% label-transfer accuracy with 85% less annotation."
 thumb: "/images/project_tiles/xai.jpg"
+share_image: "/images/share/xai.jpg"
 ---
 
 <style>

@@ -9,6 +9,7 @@ order: 2
 tagline: "Independent project · ESG risk analytics"
 excerpt: "Reads sustainability reports, extracts claims with page-verified quotes, and scores 11 transparent greenwashing risk indicators. Every score traces back to the sentence it came from."
 thumb: "/images/project_tiles/esg.jpg"
+share_image: "/images/share/esg.jpg"
 ---
 
 <style>
